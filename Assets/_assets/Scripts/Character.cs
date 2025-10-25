@@ -8,6 +8,7 @@ public class Character : MonoBehaviour
     [SerializeField] internal CharacterController charCtrler;
     [SerializeField] internal Animator animator;
     [SerializeField] UpdateAct[] updateActs;
+    [SerializeField] UpdateAct[] fixUpdateActs;
 
     private void OnValidate()
     {
@@ -20,6 +21,22 @@ public class Character : MonoBehaviour
         {
             anAct.doUpdate(this);
         }
+    }
+
+    private void FixedUpdate()
+    {
+        foreach (var anAct in fixUpdateActs)
+        {
+            anAct.doUpdate(this);
+        }
+    }
+}
+
+public class TurnAround : UpdateAct
+{
+    public override void doUpdate(Character aChar)
+    {
+        throw new System.NotImplementedException();
     }
 }
 
@@ -54,5 +71,5 @@ public static class InputID
 }
 public static class AnimID
 {
-    
+    internal static string MovePara = "speed";
 }

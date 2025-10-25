@@ -8,14 +8,17 @@ public class Move : UpdateAct
     {
         CheckMove(
             getMoveDirection(aChar.inputs),
-            aChar.charCtrler);
+            aChar.charCtrler,
+            aChar.animator);
     }
     protected virtual Vector3 getMoveDirection(IControlInput inputs)
     {
         return new Vector3(inputs.GetHorizontalAxis(), 0, inputs.GetVerticalAxis()).normalized;
     }
-    protected virtual void CheckMove(Vector3 direction, CharacterController characterController)
+    protected virtual void CheckMove(Vector3 direction, CharacterController characterController, Animator animator)
     {
-        characterController.SimpleMove(direction * MoveSpeed);
+        Vector3 movingSpeed = direction * MoveSpeed;
+        characterController.SimpleMove(movingSpeed);
+        animator.SetFloat(AnimID.MovePara, movingSpeed.magnitude);
     }
 }
