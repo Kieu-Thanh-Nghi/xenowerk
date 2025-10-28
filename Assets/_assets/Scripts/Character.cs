@@ -8,11 +8,13 @@ public class Character : MonoBehaviour
     [SerializeField] internal CharacterController charCtrler;
     [SerializeField] internal Animator animator;
     [SerializeField] UpdateAct[] updateActs;
-    [SerializeField] UpdateAct[] fixUpdateActs;
+    [SerializeField] FixUpdateAct[] fixUpdateActs;
 
     private void OnValidate()
     {
         charCtrler = GetComponent<CharacterController>();
+        updateActs = GetComponents<UpdateAct>();
+        fixUpdateActs = GetComponents<FixUpdateAct>();
     }
     // Update is called once per frame
     void Update()
@@ -32,15 +34,11 @@ public class Character : MonoBehaviour
     }
 }
 
-public class TurnAround : UpdateAct
-{
-    public override void doUpdate(Character aChar)
-    {
-        throw new System.NotImplementedException();
-    }
-}
-
 public abstract class UpdateAct : MonoBehaviour
+{
+    public abstract void doUpdate(Character aChar);
+}
+public abstract class FixUpdateAct : MonoBehaviour
 {
     public abstract void doUpdate(Character aChar);
 }

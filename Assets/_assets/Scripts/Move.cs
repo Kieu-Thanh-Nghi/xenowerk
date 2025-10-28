@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-public class Move : UpdateAct
+public class Move : FixUpdateAct
 {
     [SerializeField] internal float MoveSpeed;
 
